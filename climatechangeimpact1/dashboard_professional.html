@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Climate Risk Intelligence System</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Plotly -->
+    <script src="https://cdn.plot.ly/plotly-3.5.0.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #24243e 25%, #302b63 50%, #24243e 75%, #0f0c29 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid rgba(255,255,255,0.1);
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s;
+            animation-fill-mode: both;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* KPI Cards */
+        .kpi-section {
+            padding: 40px 0;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .kpi-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+        
+        .kpi-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .kpi-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-label {
+            font-size: 1rem;
+            color: #b0b0b0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin: 40px 0 30px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            display: inline-block;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        /* Chart Containers */
+        .chart-section {
+            margin-bottom: 50px;
+        }
+        
+        .chart-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        /* Insights Cards */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .insight-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .insight-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .insight-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .insight-content {
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .insight-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .insight-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #e0e0e0;
+        }
+        
+        .insight-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Table Styling */
+        .table-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .data-table thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .data-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+        
+        .data-table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+        
+        .data-table tbody tr:nth-child(even) {
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .data-table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        /* Risk Badges */
+        .risk-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+        
+        .risk-low {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+        
+        .risk-moderate {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            color: #000;
+        }
+        
+        .risk-high {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+        }
+        
+        /* Impact Badges */
+        .impact-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+        
+        .impact-flood {
+            background: linear-gradient(135deg, #0077be, #005a8e);
+            color: white;
+        }
+        
+        .impact-drought {
+            background: linear-gradient(135deg, #ff6b35, #d84315);
+            color: white;
+        }
+        
+        .impact-moderate {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+        
+        .impact-low {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            color: white;
+        }
+        
+        /* Compact Tables */
+        .compact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        .compact-table th {
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .compact-table td {
+            color: #e0e0e0;
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .compact-table tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(0,0,0,0.5);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        .footer-content a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer-content a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .kpi-card {
+                padding: 20px;
+            }
+            
+            .chart-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">
+                <i class="fas fa-globe-americas" style="margin-right: 15px; color: #ffffff;"></i>
+                AI Climate Risk Intelligence System
+            </h1>
+            <p class="hero-subtitle">Predicting Climate Risk Across India</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- KPI Cards Section -->
+        <section class="kpi-section">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="kpi-number">641</div>
+                    <div class="kpi-label">Total Districts</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="kpi-number">38</div>
+                    <div class="kpi-label">High Risk Districts</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="kpi-number">19.0</div>
+                    <div class="kpi-label">Average Risk Score</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="kpi-number">MEGHALAYA</div>
+                    <div class="kpi-label">Most Vulnerable State</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2 class="section-title">Key Insights</h2>
+            </div>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-title">
+                        <i class="fas fa-shield-alt" style="margin-right: 8px;"></i>
+                        Safest States (No Risk)
+                    </div>
+                    <div class="insight-content">
+                        <p><strong>States not affected by:</strong></p>
+                        <p>· High Risk Levels</p>
+                        <p>· Flood Risk</p>
+                        <p>· Drought Risk</p>
+                        <p style="margin-top: 15px; color: #28a745;"><strong>Found 11 safe states</strong></p>
+                    </div>
+                    <ul class="insight-list">
+                        <li><strong>TAMIL NADU</strong> (Risk Score: 9.2)</li><li><strong>DELHI</strong> (Risk Score: 9.6)</li><li><strong>PONDICHERRY</strong> (Risk Score: 11.1)</li><li><strong>ANDHRA PRADESH</strong> (Risk Score: 11.2)</li><li><strong>UTTAR PRADESH</strong> (Risk Score: 12.4)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        
+        <!-- Climate Impact Charts -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2 class="section-title">Climate Impact Analysis</h2>
+            </div>
+            <div class="two-column">
+                <div class="chart-container">
+                    <h3 class="chart-title">Districts by Climate Impact Type</h3>
+                    <div>                            <div id="impactBarChart" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("impactBarChart")) {                    Plotly.newPlot(                        "impactBarChart",                        [{"hovertemplate":"Impact_Type=%{x}\u003cbr\u003eCount=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["Moderate Risk","Low Risk","High Flood Risk","High Drought Risk"],"xaxis":"x","y":{"dtype":"i2","bdata":"bAGgAFUAIAA="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Impact Type","font":{"size":14,"color":"#ffffff"}},"tickfont":{"size":11,"color":"#e0e0e0"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Number of Districts","font":{"size":14,"color":"#ffffff"}},"tickfont":{"size":11,"color":"#e0e0e0"}},"legend":{"tracegroupgap":0},"title":{"text":"Districts by Climate Impact Type","font":{"size":20,"family":"Inter, sans-serif","color":"#ffffff"}},"barmode":"relative","font":{"family":"Inter, sans-serif","size":12},"margin":{"l":20,"r":20,"t":60,"b":20},"plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)"},                        {"responsive": true}                    )                };            </script>        </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Flood vs Drought vs Others</h3>
+                    <div>                            <div id="impactPieChart" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("impactPieChart")) {                    Plotly.newPlot(                        "impactPieChart",                        [{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hovertemplate":"Impact_Type=%{label}\u003cbr\u003eCount=%{value}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Moderate Risk","Low Risk","High Flood Risk","High Drought Risk"],"legendgroup":"","name":"","showlegend":true,"values":{"dtype":"i2","bdata":"bAGgAFUAIAA="},"type":"pie"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"legend":{"tracegroupgap":0,"font":{"size":12,"color":"#e0e0e0"},"orientation":"h","yanchor":"bottom","y":1.02,"xanchor":"center","x":0.5},"title":{"text":"Flood vs Drought vs Others","font":{"size":20,"family":"Inter, sans-serif","color":"#ffffff"}},"font":{"family":"Inter, sans-serif","size":12},"margin":{"l":20,"r":20,"t":60,"b":20},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)"},                        {"responsive": true}                    )                };            </script>        </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Risk Regions -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2 class="section-title">Top Climate Risk Regions</h2>
+            </div>
+            <div class="two-column">
+                <div class="chart-container">
+                    <h3 class="chart-title">🌊 Top 10 Flood-Prone Districts</h3>
+                    <table class='compact-table'>
+            <tr>
+                <td><strong>TAMENGLONG</strong></td>
+                <td>MANIPUR</td>
+                <td>7229mm</td>
+                <td>5228mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>JAINTIA HILLS</strong></td>
+                <td>MEGHALAYA</td>
+                <td>6380mm</td>
+                <td>4668mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>EAST KHASI HI</strong></td>
+                <td>MEGHALAYA</td>
+                <td>6166mm</td>
+                <td>4622mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>UPPER SIANG</strong></td>
+                <td>ARUNACHAL PRADESH</td>
+                <td>4402mm</td>
+                <td>2559mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>UDUPI</strong></td>
+                <td>KARNATAKA</td>
+                <td>4306mm</td>
+                <td>3760mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>EAST SIANG</strong></td>
+                <td>ARUNACHAL PRADESH</td>
+                <td>4035mm</td>
+                <td>3008mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>DAKSHIN KANDA</strong></td>
+                <td>KARNATAKA</td>
+                <td>3916mm</td>
+                <td>3352mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>KOKRAJHAR</strong></td>
+                <td>ASSAM</td>
+                <td>3772mm</td>
+                <td>2826mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>KARIMGANJ</strong></td>
+                <td>ASSAM</td>
+                <td>3651mm</td>
+                <td>2148mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>W KHASI HILL</strong></td>
+                <td>MEGHALAYA</td>
+                <td>3643mm</td>
+                <td>2775mm</td>
+            </tr>
+        </table>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">🌵 Top 10 Drought-Prone Districts</h3>
+                    <table class='compact-table'>
+            <tr>
+                <td><strong>LADAKH (LEH)</strong></td>
+                <td>JAMMU AND KASHMIR</td>
+                <td>95mm</td>
+                <td>25mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>JAISALMER</strong></td>
+                <td>RAJASTHAN</td>
+                <td>181mm</td>
+                <td>13mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>SRI GANGANAGA</strong></td>
+                <td>RAJASTHAN</td>
+                <td>253mm</td>
+                <td>28mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>BARMER</strong></td>
+                <td>RAJASTHAN</td>
+                <td>269mm</td>
+                <td>15mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>BIKANER</strong></td>
+                <td>RAJASTHAN</td>
+                <td>274mm</td>
+                <td>24mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>HANUMANGARH</strong></td>
+                <td>RAJASTHAN</td>
+                <td>302mm</td>
+                <td>24mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>JODHPUR</strong></td>
+                <td>RAJASTHAN</td>
+                <td>308mm</td>
+                <td>19mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>SIRSA</strong></td>
+                <td>HARYANA</td>
+                <td>314mm</td>
+                <td>28mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>FATEHABAD</strong></td>
+                <td>HARYANA</td>
+                <td>365mm</td>
+                <td>33mm</td>
+            </tr>
+        
+            <tr>
+                <td><strong>CHURU</strong></td>
+                <td>RAJASTHAN</td>
+                <td>370mm</td>
+                <td>28mm</td>
+            </tr>
+        </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table Section -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2 class="section-title">High Risk Districts</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>District</th>
+                            <th>State</th>
+                            <th>Risk Level</th>
+                            <th>Impact Type</th>
+                            <th>Risk Score</th>
+                            <th>Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td><strong>EAST SIANG</strong></td>
+                            <td>ARUNACHAL PRADESH</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-flood">High Flood Risk</span></td>
+                            <td>72.06</td>
+                            <td>High flood risk → Build drainage & flood barriers</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>UPPER SIANG</strong></td>
+                            <td>ARUNACHAL PRADESH</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-flood">High Flood Risk</span></td>
+                            <td>77.31</td>
+                            <td>High flood risk → Build drainage & flood barriers</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>EAST KHASI HI</strong></td>
+                            <td>MEGHALAYA</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-flood">High Flood Risk</span></td>
+                            <td>113.55</td>
+                            <td>High flood risk → Build drainage & flood barriers</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>JAINTIA HILLS</strong></td>
+                            <td>MEGHALAYA</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-flood">High Flood Risk</span></td>
+                            <td>113.00</td>
+                            <td>High flood risk → Build drainage & flood barriers</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>TAMENGLONG</strong></td>
+                            <td>MANIPUR</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-flood">High Flood Risk</span></td>
+                            <td>128.43</td>
+                            <td>High flood risk → Build drainage & flood barriers</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>LADAKH (LEH)</strong></td>
+                            <td>JAMMU AND KASHMIR</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-drought">High Drought Risk</span></td>
+                            <td>0.71</td>
+                            <td>Drought + variability → Use climate-resilient crops</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>JAISALMER</strong></td>
+                            <td>RAJASTHAN</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-drought">High Drought Risk</span></td>
+                            <td>2.37</td>
+                            <td>Drought + variability → Use climate-resilient crops</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>SRI GANGANAGA</strong></td>
+                            <td>RAJASTHAN</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-drought">High Drought Risk</span></td>
+                            <td>3.50</td>
+                            <td>Drought + variability → Use climate-resilient crops</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>BARMER</strong></td>
+                            <td>RAJASTHAN</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-drought">High Drought Risk</span></td>
+                            <td>3.87</td>
+                            <td>Drought + variability → Use climate-resilient crops</td>
+                        </tr>
+            
+                        <tr>
+                            <td><strong>BIKANER</strong></td>
+                            <td>RAJASTHAN</td>
+                            <td><span class="risk-badge risk-high">High Risk</span></td>
+                            <td><span class="impact-badge impact-drought">High Drought Risk</span></td>
+                            <td>3.88</td>
+                            <td>Drought + variability → Use climate-resilient crops</td>
+                        </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>Developed as part of Machine Learning Project | AI Climate Risk Intelligence System</p>
+                <p style="margin-top: 10px;">
+                    <i class="fas fa-code" style="margin-right: 8px;"></i>
+                    Powered by Advanced Analytics & Machine Learning
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards and sections
+            document.querySelectorAll('.kpi-card, .chart-container, .insight-card, .table-container').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+    

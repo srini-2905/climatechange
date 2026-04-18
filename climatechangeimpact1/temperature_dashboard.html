@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Climate Risk Intelligence System - Temperature</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+        
+        .metric-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ff6b6b;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .chart-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .full-width-chart {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .hot-regions-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .temp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .temp-table th, .temp-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .temp-table th {
+            background: rgba(255, 107, 107, 0.2);
+            font-weight: bold;
+        }
+        
+        .temp-table td:nth-child(2) {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .warning-box {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .warning-title {
+            color: #ff6b6b;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Temperature Rise Intelligence</h1>
+            <p>Advanced Climate Temperature Analysis & Projections</p>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">75</div>
+                <div class="metric-label">Total Districts Monitored</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">8</div>
+                <div class="metric-label">High Temperature Districts</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">30.2°C</div>
+                <div class="metric-label">Average Current Temperature</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">12.0°C</div>
+                <div class="metric-label">Projected Max Increase</div>
+            </div>
+        </div>
+        
+        <div class="warning-box">
+            <div class="warning-title">🌡️ Climate Alert</div>
+            <p>Temperature projections indicate significant warming trends. Rajasthan identified as most vulnerable state.</p>
+        </div>
+        
+        <div class="hot-regions-section">
+            <h2 class="section-title">Hottest Districts</h2>
+            <p style="margin-bottom: 20px; opacity: 0.8;">Top 10 districts with highest current temperatures</p>
+            <table border="1" class="dataframe temp-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>District</th>
+      <th>Current Temperature (°C)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Jaipur</td>
+      <td>32.7</td>
+    </tr>
+    <tr>
+      <td>Jaipur</td>
+      <td>32.3</td>
+    </tr>
+    <tr>
+      <td>Delhi</td>
+      <td>32.2</td>
+    </tr>
+    <tr>
+      <td>Delhi</td>
+      <td>31.9</td>
+    </tr>
+    <tr>
+      <td>Jaipur</td>
+      <td>31.9</td>
+    </tr>
+    <tr>
+      <td>Ahmedabad</td>
+      <td>31.8</td>
+    </tr>
+    <tr>
+      <td>Chennai</td>
+      <td>31.6</td>
+    </tr>
+    <tr>
+      <td>Nagpur</td>
+      <td>31.6</td>
+    </tr>
+    <tr>
+      <td>Delhi</td>
+      <td>31.5</td>
+    </tr>
+    <tr>
+      <td>Jaipur</td>
+      <td>31.5</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="home.html" class="back-button">Back to Home</a>
+        </div>
+    </div>
+    
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</body>
+</html>

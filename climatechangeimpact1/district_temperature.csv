@@ -1,0 +1,76 @@
+District,State,Year,CO2,Temperature
+Chennai,Tamil Nadu,2020,412,30.5
+Chennai,Tamil Nadu,2021,414,30.8
+Chennai,Tamil Nadu,2022,417,31
+Chennai,Tamil Nadu,2023,419,31.3
+Chennai,Tamil Nadu,2024,421,31.6
+Mumbai,Maharashtra,2020,412,29.2
+Mumbai,Maharashtra,2021,414,29.5
+Mumbai,Maharashtra,2022,417,29.8
+Mumbai,Maharashtra,2023,419,30
+Mumbai,Maharashtra,2024,421,30.3
+Delhi,Delhi,2020,412,30.8
+Delhi,Delhi,2021,414,31.2
+Delhi,Delhi,2022,417,31.5
+Delhi,Delhi,2023,419,31.9
+Delhi,Delhi,2024,421,32.2
+Bangalore,Karnataka,2020,412,27.5
+Bangalore,Karnataka,2021,414,27.8
+Bangalore,Karnataka,2022,417,28
+Bangalore,Karnataka,2023,419,28.3
+Bangalore,Karnataka,2024,421,28.6
+Kolkata,West Bengal,2020,412,29.8
+Kolkata,West Bengal,2021,414,30.1
+Kolkata,West Bengal,2022,417,30.4
+Kolkata,West Bengal,2023,419,30.7
+Kolkata,West Bengal,2024,421,31
+Hyderabad,Telangana,2020,412,29.5
+Hyderabad,Telangana,2021,414,29.9
+Hyderabad,Telangana,2022,417,30.2
+Hyderabad,Telangana,2023,419,30.5
+Hyderabad,Telangana,2024,421,30.8
+Jaipur,Rajasthan,2020,412,31
+Jaipur,Rajasthan,2021,414,31.5
+Jaipur,Rajasthan,2022,417,31.9
+Jaipur,Rajasthan,2023,419,32.3
+Jaipur,Rajasthan,2024,421,32.7
+Lucknow,Uttar Pradesh,2020,412,29.7
+Lucknow,Uttar Pradesh,2021,414,30
+Lucknow,Uttar Pradesh,2022,417,30.3
+Lucknow,Uttar Pradesh,2023,419,30.6
+Lucknow,Uttar Pradesh,2024,421,30.9
+Bhopal,Madhya Pradesh,2020,412,29
+Bhopal,Madhya Pradesh,2021,414,29.3
+Bhopal,Madhya Pradesh,2022,417,29.7
+Bhopal,Madhya Pradesh,2023,419,30
+Bhopal,Madhya Pradesh,2024,421,30.4
+Patna,Bihar,2020,412,29.8
+Patna,Bihar,2021,414,30.2
+Patna,Bihar,2022,417,30.6
+Patna,Bihar,2023,419,31
+Patna,Bihar,2024,421,31.4
+Ahmedabad,Gujarat,2020,412,30.2
+Ahmedabad,Gujarat,2021,414,30.6
+Ahmedabad,Gujarat,2022,417,31
+Ahmedabad,Gujarat,2023,419,31.4
+Ahmedabad,Gujarat,2024,421,31.8
+Pune,Maharashtra,2020,412,28.5
+Pune,Maharashtra,2021,414,28.8
+Pune,Maharashtra,2022,417,29.1
+Pune,Maharashtra,2023,419,29.4
+Pune,Maharashtra,2024,421,29.7
+Coimbatore,Tamil Nadu,2020,412,28.8
+Coimbatore,Tamil Nadu,2021,414,29.1
+Coimbatore,Tamil Nadu,2022,417,29.4
+Coimbatore,Tamil Nadu,2023,419,29.7
+Coimbatore,Tamil Nadu,2024,421,30
+Visakhapatnam,Andhra Pradesh,2020,412,29.3
+Visakhapatnam,Andhra Pradesh,2021,414,29.6
+Visakhapatnam,Andhra Pradesh,2022,417,29.9
+Visakhapatnam,Andhra Pradesh,2023,419,30.2
+Visakhapatnam,Andhra Pradesh,2024,421,30.5
+Nagpur,Maharashtra,2020,412,30
+Nagpur,Maharashtra,2021,414,30.4
+Nagpur,Maharashtra,2022,417,30.8
+Nagpur,Maharashtra,2023,419,31.2
+Nagpur,Maharashtra,2024,421,31.6

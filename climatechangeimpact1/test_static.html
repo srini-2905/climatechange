@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Test - No Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .status {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #4CAF50;
+        }
+        .links {
+            margin-top: 30px;
+        }
+        .test-link {
+            display: inline-block;
+            background: #2196F3;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        .test-link:hover {
+            background: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status">✅ STATIC HTML TEST - NO SERVER REQUIRED</div>
+        <p>This page should open directly in your browser without any server connection.</p>
+        <p>If you see this, your static HTML is working correctly.</p>
+        
+        <div class="links">
+            <h3>Test Navigation Links:</h3>
+            <a href="home.html" class="test-link">Home Page</a>
+            <a href="rainfall_dashboard.html" class="test-link">Rainfall Dashboard</a>
+            <a href="temperature_dashboard.html" class="test-link">Temperature Dashboard</a>
+            <a href="crop_dashboard.html" class="test-link">Crop Dashboard</a>
+        </div>
+        
+        <div style="margin-top: 40px; font-size: 14px; opacity: 0.7;">
+            <p><strong>Troubleshooting:</strong></p>
+            <p>• If this page loads, static HTML works</p>
+            <p>• If you still get connection errors, check browser extensions</p>
+            <p>• Try opening files directly: file:///[path]/home.html</p>
+            <p>• Disable any "Live Server" extensions in IDE</p>
+        </div>
+    </div>
+</body>
+</html>
